@@ -404,7 +404,7 @@ body {
   }
 
   @include respond(tablet) {
-    padding: 64px 0;
+    padding: 60px 0;
     gap: 48px;
 
     .hero-top {
@@ -563,6 +563,466 @@ body {
             justify-content: center;
           }
         }
+      }
+    }
+  }
+}
+
+.travel-suitcases {
+  padding: 120px 0;
+  background-color: #ffffff;
+
+  .section-heading {
+    text-align: center;
+    margin-bottom: 60px;
+
+    h2 {
+      font-size: 36px;
+      font-weight: 700;
+      color: #111;
+    }
+
+    p {
+      font-size: 16px;
+      color: #777;
+    }
+  }
+
+  .suitcase-slider {
+    position: relative;
+
+    .suitcase-list {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .suitcase-card {
+      overflow: hidden;
+      border-radius: 4px;
+      position: relative;
+      height: 600px;
+      width: 100%;
+      box-shadow: 0 20px 80px rgba(0, 0, 0, 0.08);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+
+      &:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 24px 100px rgba(0, 0, 0, 0.12);
+
+        img {
+          transform: scale(1.08);
+        }
+      }
+
+      figure {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        position: relative;
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transition: transform 0.6s ease;
+        }
+
+        .suitcase-overlay {
+          position: absolute;
+          inset: 0;
+          background: rgba(0, 0, 0, 0.4);
+          color: #fff;
+          padding: 32px 24px;
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-end;
+          opacity: 1;
+          transition: opacity 0.4s ease;
+
+          h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            line-height: 1.4;
+          }
+
+          p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+          }
+        }
+      }
+    }
+  }
+
+  @include respond(tablet) {
+    padding: 90px 0;
+
+    .section-heading {
+      margin-bottom: 48px;
+
+      h2 {
+        font-size: 32px;
+      }
+
+      p {
+        font-size: 15px;
+      }
+    }
+
+    .suitcase-slider {
+      .suitcase-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+
+      .suitcase-card {
+        height: 520px;
+
+        figure .suitcase-overlay {
+          padding: 24px 20px;
+
+          h3 {
+            font-size: 17px;
+          }
+
+          p {
+            font-size: 14px;
+          }
+        }
+      }
+    }
+  }
+
+  @include respond(mobile) {
+    padding: 60px 0;
+
+    .section-heading {
+      margin-bottom: 40px;
+
+      h2 {
+        font-size: 26px;
+      }
+
+      p {
+        font-size: 14px;
+      }
+    }
+.suitcase-slider .suitcase-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.suitcase-card {
+  width: 100%;
+    height: 220px;
+  max-width: none;
+  border-radius: 8px;
+  overflow: hidden;
+
+
+  figure {
+    width: 100%;
+    height: 100%;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .suitcase-overlay {
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.4);
+
+      h3 {
+        font-size: 16px;
+      }
+
+      p {
+        font-size: 13px;
+      }
+    }
+  }
+}
+  }
+}
+.testimonials {
+  padding: 100px 0;
+  text-align: center;
+  background-color: #fff;
+
+  .testimonials-header {
+    margin-bottom: 60px;
+
+    h2 {
+      font-size: 36px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 16px;
+      color: #666;
+    }
+  }
+
+  .testimonials-list {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 20px;
+    flex-wrap: nowrap;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .testimonial-card {
+    flex: 0 0 420px;
+    height: 336px;
+    background: #ffffff;
+    box-shadow: 0 20px 80px rgba(193, 199, 212, 0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 32px;
+    box-shadow: 0 20px 80px rgba(193, 199, 212, 0.7);
+
+
+   
+    .testimonial-avatar {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 20px;
+
+      img {
+        width: 98px;
+        height: 98px;
+        object-fit: cover;
+      }
+    }
+
+    .testimonial-text {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #555;
+      margin-bottom: 20px;
+      max-width: 320px;
+    }
+
+    .testimonial-author {
+      font-weight: 600;
+      color: #111;
+
+      span {
+        color: #b92770;
+      }
+    }
+  }
+
+  @include respond(tablet) {
+    padding: 80px 0;
+
+    .testimonials-list {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .testimonial-card {
+      flex: 0 1 360px;
+      height: 320px;
+      padding: 28px;
+    }
+
+    .testimonials-header h2 {
+      font-size: 32px;
+    }
+  }
+
+  @include respond(mobile) {
+    padding: 64px 0;
+
+    .testimonials-list {
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .testimonial-card {
+      flex: 1 1 100%;
+      max-width: 340px;
+      height: auto;
+      padding: 24px 20px;
+
+      .testimonial-avatar {
+        width: 70px;
+        height: 70px;
+        margin-bottom: 16px;
+      }
+
+      .testimonial-text {
+        font-size: 14px;
+        line-height: 1.6;
+        margin-bottom: 16px;
+      }
+
+      .testimonial-author {
+        font-size: 14px;
+      }
+    }
+
+    .testimonials-header h2 {
+      font-size: 28px;
+    }
+
+    .testimonials-header p {
+      font-size: 15px;
+    }
+  }
+}
+
+
+
+
+.benefits {
+  position: relative;
+  background-color: #504E4A;
+  color: #fff;
+  height: 192px;
+  overflow: hidden;
+
+  .benefits-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.15;
+    }
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .benefits-header {
+    margin-bottom: 24px;
+
+    h2 {
+      font-size: 20px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 0;
+      display: flex;
+      align-items: start;
+      justify-content: start;
+    }
+  }
+
+  .benefits-list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 64px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .benefit-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    max-width: 260px;
+
+    .benefit-icon {
+      width: 60px;
+      height: 60px;
+      flex-shrink: 0;
+    }
+
+    p {
+      font-size: 15px;
+      line-height: 1.5;
+      color: #ffffff;
+      margin: 0;
+    }
+  }
+
+  @include respond(tablet) {
+    height: auto;
+    padding: 48px 0;
+
+    .benefits-header h2 {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    .benefits-list {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 32px 40px;
+    }
+
+    .benefit-item {
+      max-width: 45%;
+      justify-content: center;
+      text-align: center;
+    }
+  }
+
+  @include respond(mobile) {
+    height: auto;
+    padding: 40px 0;
+
+    .benefits-header h2 {
+      font-size: 18px;
+      margin-bottom: 16px;
+    }
+
+    .benefits-list {
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .benefit-item {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 100%;
+    width: 100%;
+
+
+      .benefit-icon {
+        width: 32px;
+        height: 32px;
+      }
+
+      p {
+        font-size: 14px;
       }
     }
   }

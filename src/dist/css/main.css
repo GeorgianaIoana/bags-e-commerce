@@ -357,7 +357,7 @@ body {
 }
 @media (max-width: 1024px) {
   .hero {
-    padding: 64px 0;
+    padding: 60px 0;
     gap: 48px;
   }
   .hero .hero-top {
@@ -484,5 +484,401 @@ body {
     width: 100%;
     max-width: 220px;
     justify-content: center;
+  }
+}
+
+.travel-suitcases {
+  padding: 120px 0;
+  background-color: #ffffff;
+}
+.travel-suitcases .section-heading {
+  text-align: center;
+  margin-bottom: 60px;
+}
+.travel-suitcases .section-heading h2 {
+  font-size: 36px;
+  font-weight: 700;
+  color: #111;
+}
+.travel-suitcases .section-heading p {
+  font-size: 16px;
+  color: #777;
+}
+.travel-suitcases .suitcase-slider {
+  position: relative;
+}
+.travel-suitcases .suitcase-slider .suitcase-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.travel-suitcases .suitcase-slider .suitcase-card {
+  overflow: hidden;
+  border-radius: 4px;
+  position: relative;
+  height: 600px;
+  width: 100%;
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.08);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.travel-suitcases .suitcase-slider .suitcase-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 100px rgba(0, 0, 0, 0.12);
+}
+.travel-suitcases .suitcase-slider .suitcase-card:hover img {
+  transform: scale(1.08);
+}
+.travel-suitcases .suitcase-slider .suitcase-card figure {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+.travel-suitcases .suitcase-slider .suitcase-card figure img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.travel-suitcases .suitcase-slider .suitcase-card figure .suitcase-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  color: #fff;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+.travel-suitcases .suitcase-slider .suitcase-card figure .suitcase-overlay h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+.travel-suitcases .suitcase-slider .suitcase-card figure .suitcase-overlay p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+}
+@media (max-width: 1024px) {
+  .travel-suitcases {
+    padding: 90px 0;
+  }
+  .travel-suitcases .section-heading {
+    margin-bottom: 48px;
+  }
+  .travel-suitcases .section-heading h2 {
+    font-size: 32px;
+  }
+  .travel-suitcases .section-heading p {
+    font-size: 15px;
+  }
+  .travel-suitcases .suitcase-slider .suitcase-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .travel-suitcases .suitcase-slider .suitcase-card {
+    height: 520px;
+  }
+  .travel-suitcases .suitcase-slider .suitcase-card figure .suitcase-overlay {
+    padding: 24px 20px;
+  }
+  .travel-suitcases .suitcase-slider .suitcase-card figure .suitcase-overlay h3 {
+    font-size: 17px;
+  }
+  .travel-suitcases .suitcase-slider .suitcase-card figure .suitcase-overlay p {
+    font-size: 14px;
+  }
+}
+@media (max-width: 768px) {
+  .travel-suitcases {
+    padding: 60px 0;
+  }
+  .travel-suitcases .section-heading {
+    margin-bottom: 40px;
+  }
+  .travel-suitcases .section-heading h2 {
+    font-size: 26px;
+  }
+  .travel-suitcases .section-heading p {
+    font-size: 14px;
+  }
+  .travel-suitcases .suitcase-slider .suitcase-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  .travel-suitcases .suitcase-card {
+    width: 100%;
+    height: 220px;
+    max-width: none;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .travel-suitcases .suitcase-card figure {
+    width: 100%;
+    height: 100%;
+  }
+  .travel-suitcases .suitcase-card figure img {
+    width: 100%;
+    height: 100%;
+    -o-object-fit: cover;
+       object-fit: cover;
+    -o-object-position: center;
+       object-position: center;
+  }
+  .travel-suitcases .suitcase-card figure .suitcase-overlay {
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.4);
+  }
+  .travel-suitcases .suitcase-card figure .suitcase-overlay h3 {
+    font-size: 16px;
+  }
+  .travel-suitcases .suitcase-card figure .suitcase-overlay p {
+    font-size: 13px;
+  }
+}
+
+.testimonials {
+  padding: 100px 0;
+  text-align: center;
+  background-color: #fff;
+}
+.testimonials .testimonials-header {
+  margin-bottom: 60px;
+}
+.testimonials .testimonials-header h2 {
+  font-size: 36px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 10px;
+}
+.testimonials .testimonials-header p {
+  font-size: 16px;
+  color: #666;
+}
+.testimonials .testimonials-list {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 20px;
+  flex-wrap: nowrap;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+.testimonials .testimonial-card {
+  flex: 0 0 420px;
+  height: 336px;
+  background: #ffffff;
+  box-shadow: 0 20px 80px rgba(193, 199, 212, 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px;
+  box-shadow: 0 20px 80px rgba(193, 199, 212, 0.7);
+}
+.testimonials .testimonial-card .testimonial-avatar {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 20px;
+}
+.testimonials .testimonial-card .testimonial-avatar img {
+  width: 98px;
+  height: 98px;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.testimonials .testimonial-card .testimonial-text {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #555;
+  margin-bottom: 20px;
+  max-width: 320px;
+}
+.testimonials .testimonial-card .testimonial-author {
+  font-weight: 600;
+  color: #111;
+}
+.testimonials .testimonial-card .testimonial-author span {
+  color: #b92770;
+}
+@media (max-width: 1024px) {
+  .testimonials {
+    padding: 80px 0;
+  }
+  .testimonials .testimonials-list {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+  .testimonials .testimonial-card {
+    flex: 0 1 360px;
+    height: 320px;
+    padding: 28px;
+  }
+  .testimonials .testimonials-header h2 {
+    font-size: 32px;
+  }
+}
+@media (max-width: 768px) {
+  .testimonials {
+    padding: 64px 0;
+  }
+  .testimonials .testimonials-list {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  .testimonials .testimonial-card {
+    flex: 1 1 100%;
+    max-width: 340px;
+    height: auto;
+    padding: 24px 20px;
+  }
+  .testimonials .testimonial-card .testimonial-avatar {
+    width: 70px;
+    height: 70px;
+    margin-bottom: 16px;
+  }
+  .testimonials .testimonial-card .testimonial-text {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  .testimonials .testimonial-card .testimonial-author {
+    font-size: 14px;
+  }
+  .testimonials .testimonials-header h2 {
+    font-size: 28px;
+  }
+  .testimonials .testimonials-header p {
+    font-size: 15px;
+  }
+}
+
+.benefits {
+  position: relative;
+  background-color: #504E4A;
+  color: #fff;
+  height: 192px;
+  overflow: hidden;
+}
+.benefits .benefits-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.benefits .benefits-bg img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  opacity: 0.15;
+}
+.benefits .container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.benefits .benefits-header {
+  margin-bottom: 24px;
+}
+.benefits .benefits-header h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 0;
+  display: flex;
+  align-items: start;
+  justify-content: start;
+}
+.benefits .benefits-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 64px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.benefits .benefit-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  max-width: 260px;
+}
+.benefits .benefit-item .benefit-icon {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+}
+.benefits .benefit-item p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #ffffff;
+  margin: 0;
+}
+@media (max-width: 1024px) {
+  .benefits {
+    height: auto;
+    padding: 48px 0;
+  }
+  .benefits .benefits-header h2 {
+    font-size: 18px;
+    margin-bottom: 20px;
+  }
+  .benefits .benefits-list {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 32px 40px;
+  }
+  .benefits .benefit-item {
+    max-width: 45%;
+    justify-content: center;
+    text-align: center;
+  }
+}
+@media (max-width: 768px) {
+  .benefits {
+    height: auto;
+    padding: 40px 0;
+  }
+  .benefits .benefits-header h2 {
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+  .benefits .benefits-list {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .benefits .benefit-item {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 100%;
+    width: 100%;
+  }
+  .benefits .benefit-item .benefit-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .benefits .benefit-item p {
+    font-size: 14px;
   }
 }/*# sourceMappingURL=main.css.map */
