@@ -9,7 +9,6 @@
 @use './pages/about';
 @use './pages/cart';
 
-
 *,
 *::before,
 *::after {
@@ -27,7 +26,6 @@ body {
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 20px;
 }
 
 @media (max-width: 1200px) {
@@ -43,6 +41,7 @@ body {
   }
 }
 
+/* ---------------- HEADER ---------------- */
 
 .header-top {
   display: flex;
@@ -91,16 +90,6 @@ body {
   letter-spacing: 0.02em;
   box-shadow: 0 10px 24px rgba(255, 62, 200, 0.35);
   text-transform: capitalize;
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: -8px;
-    left: 28px;
-    width: 0;
-    height: 0;
-    filter: drop-shadow(0 2px 3px rgba(255, 62, 200, 0.2));
-  }
 }
 
 .header-logo {
@@ -215,11 +204,13 @@ body {
 
 .hero {
   background: #e7e8e9;
-  padding: 80px 0;
+  padding-inline: 80px 0;
   display: flex;
   flex-direction: column;
   gap: 60px;
-  overflow: hidden;
+   padding: 80px 0 140px;
+  overflow: visible;
+
 
   .hero-top {
     display: flex;
@@ -260,6 +251,7 @@ body {
         &:hover {
           background-color: #8c1d5b;
           transform: translateY(-2px);
+          box-shadow: 0 6px 20px rgba(163, 38, 108, 0.4);
         }
       }
     }
@@ -279,21 +271,23 @@ body {
   }
 
   .hero-bottom {
+    position: relative;
+    background-color: #ffffff;
     display: grid;
     grid-template-columns: 1.1fr 0.9fr;
     align-items: stretch;
     height: 566px;
-    width: 1300px;
+    width: 100%;
+    box-shadow: 0 20px 80px rgba(193, 199, 212, 0.7);
+    top: 60px;
 
     .hero-testimonial {
       background: #fff;
       padding: 56px 48px;
-      padding-right:100px;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
       display: flex;
       flex-direction: column;
       justify-content: center;
-      
 
       .hero-profile {
         display: flex;
@@ -330,7 +324,6 @@ body {
           background: #111;
           color: #fff;
           padding: 2px 8px;
-
         }
       }
 
@@ -344,197 +337,75 @@ body {
 
     .hero-discount {
       position: relative;
-      width: 646px;
-      height: 100%;
       overflow: hidden;
-      border-radius: 0px;
-  overflow: hidden;
-  min-height: 100%;
+      border-radius: 0;
 
-        img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
+      .hero-discount-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 65%;
+        z-index: 0;
+      }
 
-.hero-discount-bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center center;
-  background-color: #000;
-  z-index: 0;
-}
-
-
-
-
-   &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.45);
-    z-index: 1;
-  }
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 1;
+      }
 
       .hero-discount-content {
         position: relative;
-        z-index: 1;
-        padding: 32px;
+        z-index: 2;
+        padding: 80px 60px;
         display: flex;
         flex-direction: column;
-        gap: 30px;
-        height: 100%;
-        justify-content: center;
-        color: #ffffff;
-        margin-left: 41px;
+        justify-content: flex-start;
+        color: #fff;
+        max-width: 420px;
+        margin-left: 40px;
 
         h3 {
-          font-size: 32px;
+          font-size: 42px;
           font-weight: 700;
-          margin: 0;
+          margin-bottom: 20px;
+          line-height: 1.2;
         }
 
         p {
-          font-size: 16px;
-          line-height: 1.6;
-          margin: 0;
+          font-size: 17px;
+          line-height: 1.7;
+          margin-bottom: 32px;
+          color: rgba(255, 255, 255, 0.9);
         }
 
         .btn-primary {
-          display: flex;
           background-color: #a3266c;
           color: #fff;
-          border: none;
-          padding: 12px 28px;
-          border-radius: 0px;
           font-weight: 600;
-          height: 60px;
-          width: 175px;
-          justify-content: center;
-          align-items: center;
-          text-decoration: none;
+          padding: 16px 32px;
+          border-radius: 6px;
+          font-size: 16px;
+          width: fit-content;
+          transition: background 0.2s ease, transform 0.2s ease;
 
           &:hover {
             background-color: #8c1d5b;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(163, 38, 108, 0.4);
           }
         }
       }
     }
   }
 
-  @media (max-width: 1440px) {
+  @include respond(tablet) {
     padding: 64px 0;
-
-    .hero-top {
-      gap: 40px;
-
-      .hero-text h1 {
-        font-size: clamp(32px, 4vw, 48px);
-      }
-    }
-
-    .hero-bottom {
-      gap: 32px;
-
-      .hero-testimonial {
-        padding: 48px 36px;
-      }
-    }
-  }
-
-  @media (max-width: 1024px) {
     gap: 48px;
-
-    .hero-top {
-      flex-direction: column;
-      text-align: center;
-
-      .hero-text {
-        align-items: center;
-
-        p {
-          margin: 20px auto 32px;
-          max-width: 520px;
-        }
-      }
-
-      .hero-image img {
-        max-width: 420px;
-      }
-    }
-
-    .hero-bottom {
-      grid-template-columns: 1fr;
-      gap: 40px;
-
-      .hero-discount {
-        order: -1;
-        height: 360px;
-
-        .hero-discount-content {
-          padding: 48px;
-          align-items: flex-start;
-        }
-      }
-    }
-  }
-
-  @media (max-width: 768px) {
-    border-radius: 0;
-    padding: 48px 0;
-    gap: 40px;
-
-    .hero-top {
-      .hero-text {
-        h1 {
-          font-size: 32px;
-        }
-        p {
-          font-size: 15px;
-        }
-      }
-
-      .hero-image img {
-        max-width: 320px;
-      }
-    }
-
-    .hero-bottom {
-      .hero-testimonial {
-        padding: 36px 24px;
-
-        h3 {
-          font-size: 22px;
-        }
-        p {
-          font-size: 15px;
-        }
-      }
-
-      .hero-discount {
-        .hero-discount-content {
-          padding: 36px 24px;
-
-          h3 {
-            font-size: 26px;
-          }
-
-          p {
-            font-size: 15px;
-          }
-        }
-      }
-    }
-  }
-}
-
-
-@include respond(tablet) {
-    gap: 48px;
-    padding: 64px 0;
 
     .hero-top {
       flex-direction: column;
@@ -542,15 +413,12 @@ body {
       gap: 32px;
 
       .hero-text {
-        align-items: center;
-
         h1 {
           font-size: 40px;
         }
 
         p {
           margin: 20px auto 32px;
-          max-width: 520px;
           font-size: 16px;
         }
       }
@@ -581,7 +449,6 @@ body {
         p {
           font-size: 15px;
           line-height: 1.6;
-          max-width: 600px;
           margin: 0 auto 16px;
         }
       }
@@ -595,17 +462,13 @@ body {
           align-items: flex-start;
           text-align: left;
           margin-left: 0;
-          max-width: 100%;
 
           h3 {
             font-size: 32px;
-            margin-bottom: 18px;
           }
 
           p {
             font-size: 15px;
-            margin-bottom: 24px;
-            line-height: 1.6;
           }
 
           .btn-primary {
@@ -618,7 +481,6 @@ body {
   }
 
   @include respond(mobile) {
-    border-radius: 0;
     padding: 48px 0;
     gap: 40px;
 
@@ -654,12 +516,10 @@ body {
 
         h3 {
           font-size: 22px;
-          margin-bottom: 12px;
         }
 
         p {
           font-size: 14px;
-          line-height: 1.6;
         }
 
         .hero-profile {
@@ -684,10 +544,6 @@ body {
       .hero-discount {
         height: auto;
 
-        .hero-discount-bg {
-          object-position: center center;
-        }
-
         .hero-discount-content {
           padding: 36px 24px;
           align-items: center;
@@ -695,12 +551,10 @@ body {
 
           h3 {
             font-size: 26px;
-            margin-bottom: 14px;
           }
 
           p {
             font-size: 14px;
-            margin-bottom: 20px;
           }
 
           .btn-primary {
@@ -712,3 +566,4 @@ body {
       }
     }
   }
+}
