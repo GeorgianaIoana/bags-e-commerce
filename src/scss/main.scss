@@ -282,14 +282,18 @@ body {
     display: grid;
     grid-template-columns: 1.1fr 0.9fr;
     align-items: stretch;
+    height: 566px;
+    width: 1300px;
 
     .hero-testimonial {
       background: #fff;
       padding: 56px 48px;
+      padding-right:100px;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
       display: flex;
       flex-direction: column;
       justify-content: center;
+      
 
       .hero-profile {
         display: flex;
@@ -340,27 +344,40 @@ body {
 
     .hero-discount {
       position: relative;
-      width: 100%;
+      width: 646px;
       height: 100%;
       overflow: hidden;
-      border-radius: 16px;
+      border-radius: 0px;
+  overflow: hidden;
+  min-height: 100%;
 
-      &::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.45);
-      }
+        img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 
-      .hero-discount-bg {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        z-index: 0;
-      }
+.hero-discount-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  background-color: #000;
+  z-index: 0;
+}
+
+
+
+
+   &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 1;
+  }
 
       .hero-discount-content {
         position: relative;
@@ -368,10 +385,11 @@ body {
         padding: 32px;
         display: flex;
         flex-direction: column;
-        gap: 16px;
+        gap: 30px;
         height: 100%;
         justify-content: center;
         color: #ffffff;
+        margin-left: 41px;
 
         h3 {
           font-size: 32px;
@@ -386,12 +404,18 @@ body {
         }
 
         .btn-primary {
+          display: flex;
           background-color: #a3266c;
           color: #fff;
           border: none;
           padding: 12px 28px;
-          border-radius: 6px;
+          border-radius: 0px;
           font-weight: 600;
+          height: 60px;
+          width: 175px;
+          justify-content: center;
+          align-items: center;
+          text-decoration: none;
 
           &:hover {
             background-color: #8c1d5b;
@@ -506,3 +530,185 @@ body {
     }
   }
 }
+
+
+@include respond(tablet) {
+    gap: 48px;
+    padding: 64px 0;
+
+    .hero-top {
+      flex-direction: column;
+      text-align: center;
+      gap: 32px;
+
+      .hero-text {
+        align-items: center;
+
+        h1 {
+          font-size: 40px;
+        }
+
+        p {
+          margin: 20px auto 32px;
+          max-width: 520px;
+          font-size: 16px;
+        }
+      }
+
+      .hero-image img {
+        max-width: 420px;
+      }
+    }
+
+    .hero-bottom {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      height: auto;
+
+      .hero-testimonial {
+        padding: 48px 40px;
+        text-align: center;
+        align-items: center;
+
+        .hero-profile {
+          justify-content: center;
+        }
+
+        h3 {
+          font-size: 28px;
+        }
+
+        p {
+          font-size: 15px;
+          line-height: 1.6;
+          max-width: 600px;
+          margin: 0 auto 16px;
+        }
+      }
+
+      .hero-discount {
+        order: -1;
+        height: 420px;
+
+        .hero-discount-content {
+          padding: 48px 40px;
+          align-items: flex-start;
+          text-align: left;
+          margin-left: 0;
+          max-width: 100%;
+
+          h3 {
+            font-size: 32px;
+            margin-bottom: 18px;
+          }
+
+          p {
+            font-size: 15px;
+            margin-bottom: 24px;
+            line-height: 1.6;
+          }
+
+          .btn-primary {
+            font-size: 15px;
+            padding: 14px 28px;
+          }
+        }
+      }
+    }
+  }
+
+  @include respond(mobile) {
+    border-radius: 0;
+    padding: 48px 0;
+    gap: 40px;
+
+    .hero-top {
+      flex-direction: column;
+      text-align: center;
+      gap: 24px;
+
+      .hero-text {
+        h1 {
+          font-size: 32px;
+        }
+
+        p {
+          font-size: 15px;
+          margin: 16px auto 28px;
+        }
+      }
+
+      .hero-image img {
+        max-width: 300px;
+      }
+    }
+
+    .hero-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+
+      .hero-testimonial {
+        padding: 36px 24px;
+        text-align: center;
+
+        h3 {
+          font-size: 22px;
+          margin-bottom: 12px;
+        }
+
+        p {
+          font-size: 14px;
+          line-height: 1.6;
+        }
+
+        .hero-profile {
+          flex-direction: column;
+          gap: 10px;
+
+          img {
+            width: 48px;
+            height: 48px;
+          }
+
+          h4 {
+            font-size: 15px;
+          }
+
+          p {
+            font-size: 13px;
+          }
+        }
+      }
+
+      .hero-discount {
+        height: auto;
+
+        .hero-discount-bg {
+          object-position: center center;
+        }
+
+        .hero-discount-content {
+          padding: 36px 24px;
+          align-items: center;
+          text-align: center;
+
+          h3 {
+            font-size: 26px;
+            margin-bottom: 14px;
+          }
+
+          p {
+            font-size: 14px;
+            margin-bottom: 20px;
+          }
+
+          .btn-primary {
+            width: 100%;
+            max-width: 220px;
+            justify-content: center;
+          }
+        }
+      }
+    }
+  }

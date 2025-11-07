@@ -246,10 +246,13 @@ body {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
   align-items: stretch;
+  height: 566px;
+  width: 1300px;
 }
 .hero .hero-bottom .hero-testimonial {
   background: #fff;
   padding: 56px 48px;
+  padding-right: 100px;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
   display: flex;
   flex-direction: column;
@@ -296,26 +299,37 @@ body {
 }
 .hero .hero-bottom .hero-discount {
   position: relative;
-  width: 100%;
+  width: 646px;
   height: 100%;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: 0px;
+  overflow: hidden;
+  min-height: 100%;
+}
+.hero .hero-bottom .hero-discount img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.hero .hero-bottom .hero-discount .hero-discount-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: contain;
+     object-fit: contain;
+  -o-object-position: center center;
+     object-position: center center;
+  background-color: #000;
+  z-index: 0;
 }
 .hero .hero-bottom .hero-discount::before {
   content: "";
   position: absolute;
   inset: 0;
   background: rgba(0, 0, 0, 0.45);
-}
-.hero .hero-bottom .hero-discount .hero-discount-bg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  -o-object-fit: cover;
-     object-fit: cover;
-  z-index: 0;
+  z-index: 1;
 }
 .hero .hero-bottom .hero-discount .hero-discount-content {
   position: relative;
@@ -323,10 +337,11 @@ body {
   padding: 32px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 30px;
   height: 100%;
   justify-content: center;
   color: #ffffff;
+  margin-left: 41px;
 }
 .hero .hero-bottom .hero-discount .hero-discount-content h3 {
   font-size: 32px;
@@ -339,12 +354,18 @@ body {
   margin: 0;
 }
 .hero .hero-bottom .hero-discount .hero-discount-content .btn-primary {
+  display: flex;
   background-color: #a3266c;
   color: #fff;
   border: none;
   padding: 12px 28px;
-  border-radius: 6px;
+  border-radius: 0px;
   font-weight: 600;
+  height: 60px;
+  width: 175px;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
 }
 .hero .hero-bottom .hero-discount .hero-discount-content .btn-primary:hover {
   background-color: #8c1d5b;

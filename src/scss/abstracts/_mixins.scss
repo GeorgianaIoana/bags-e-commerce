@@ -1,0 +1,27 @@
+$breakpoints: (
+  mobile: 768px,
+  tablet: 1024px,
+  desktop: 1440px
+);
+
+@mixin respond($device) {
+  $breakpoint: map-get($breakpoints, $device);
+  @if $breakpoint {
+    @media (max-width: #{$breakpoint}) {
+      @content;
+    }
+  } @else {
+    @warn "Breakpoint #{$device} nu există în map-ul $breakpoints.";
+  }
+}
+
+@mixin respond-min($device) {
+  $breakpoint: map-get($breakpoints, $device);
+  @if $breakpoint {
+    @media (min-width: #{$breakpoint}) {
+      @content;
+    }
+  } @else {
+    @warn "Breakpoint #{$device} nu există în map-ul $breakpoints.";
+  }
+}
