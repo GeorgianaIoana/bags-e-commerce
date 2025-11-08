@@ -899,131 +899,88 @@ body {
 
 
 
-.benefits {
-  position: relative;
-  background-color: #504E4A;
-  color: #fff;
-  height: 192px;
-  overflow: hidden;
 
-  .benefits-bg {
+.offer-banner {
+  position: relative;
+  width: 100%;
+  max-width: 1300px;
+  margin: 60px auto;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 80px rgba(193, 199, 212, 0.7);
+
+  .offer-bg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .overlay {
     position: absolute;
     inset: 0;
-    z-index: 0;
+    background: rgba(0, 0, 0, 0.4);
+  }
 
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.15;
+  .discount,
+  .offer-content {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+    z-index: 2;
+  }
+
+  .discount {
+    left: 8%;
+
+    .discount-value {
+      font-size: 160px;
+      font-weight: 900;
+      line-height: 0.9;
+      font-family: "Montserrat", sans-serif;
     }
-  }
 
-  .container {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-  }
-
-  .benefits-header {
-    margin-bottom: 24px;
-
-    h2 {
+    .discount-text {
       font-size: 20px;
-      font-weight: 600;
-      color: #ffffff;
-      margin-bottom: 0;
-      display: flex;
-      align-items: start;
-      justify-content: start;
+      margin-top: 16px;
+      font-weight: 400;
     }
   }
 
-  .benefits-list {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 64px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .benefit-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  .offer-content {
+    right: 8%;
+    max-width: 420px;
     text-align: left;
-    max-width: 260px;
 
-    .benefit-icon {
-      width: 60px;
-      height: 60px;
-      flex-shrink: 0;
-    }
-
-    p {
-      font-size: 15px;
-      line-height: 1.5;
-      color: #ffffff;
-      margin: 0;
-    }
-  }
-
-  @include respond(tablet) {
-    height: auto;
-    padding: 48px 0;
-
-    .benefits-header h2 {
-      font-size: 18px;
-      margin-bottom: 20px;
-    }
-
-    .benefits-list {
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 32px 40px;
-    }
-
-    .benefit-item {
-      max-width: 45%;
-      justify-content: center;
-      text-align: center;
-    }
-  }
-
-  @include respond(mobile) {
-    height: auto;
-    padding: 40px 0;
-
-    .benefits-header h2 {
-      font-size: 18px;
+    .offer-title {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 900;
+      font-size: 40px;
       margin-bottom: 16px;
     }
 
-    .benefits-list {
-      flex-direction: column;
-      gap: 16px;
+    .offer-text {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 26px;
+      margin-bottom: 24px;
     }
 
-    .benefit-item {
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      max-width: 100%;
-    width: 100%;
+    .offer-btn {
+      background: #b92770;
+      color: #fff;
+      padding: 14px 32px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
 
-
-      .benefit-icon {
-        width: 32px;
-        height: 32px;
-      }
-
-      p {
-        font-size: 14px;
+      &:hover {
+        background: #a31f60;
+        transform: scale(1.03);
       }
     }
-  }
+  } 
 }
